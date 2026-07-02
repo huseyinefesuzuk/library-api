@@ -1,32 +1,17 @@
-﻿class Book
-{
-    private string? _title;
-    private string? _author;
-    private string? _isbn;
-    private int _pageCount;
+﻿using Library_App;
 
-    public Book(string title, string author, string isbn, int pageCount)
+public class Book : LibraryItem, IBorrowable
+{
+    private string? _author;
+    private string? _genre { get; set; }
+
+    public Book(string title, string author, string isbn, int pageCount, string? genre)
     {
         Title = title;
         Author = author;
         ISBN = isbn;
         PageCount = pageCount;
-    }
-
-    public string? Title 
-    {
-        get { return _title; }
-        set
-        {
-            if (string.IsNullOrWhiteSpace(value))  //Boşluk ve null kontrolü için string.IsNullOrWhiteSpace() metodunu kullanabilirsin
-            {
-                throw new Exception("Kitap ismi boşluk veya boş değer alamaz.");
-            }
-            else
-            {
-                _title = value;
-            }
-        }
+        Genre = genre;
     }
 
     public string? Author
@@ -45,41 +30,34 @@
         }
     }
 
-    public string? ISBN     // C# ta property isimleri Pascal Case (Hepsi büyük) olur.
+    public string? Genre
     {
-        get { return _isbn; }
+        get { return _genre; }
         set
         {
-            if(value.Length == 13)  // ISBN değeri tam olarak 13 karakter olmalı burada onu kontrol ediyoruz "value.Length" ile
+            if (string.IsNullOrWhiteSpace(value))
             {
-                _isbn = value;
+                throw new Exception("Tür kısmı boş olamaz.");
             }
             else
             {
-                throw new Exception("ISBN değeri 13 karakter olmalıdır.");
+                _genre = value;
             }
         }
     }
 
-    public int PageCount    // Pascal Case : PageCount      SCREAMING_SNAKE_CASE : PAGE_COUNT
-    {
-        get { return _pageCount; }
-        set
-        {
-            if(value <= 0)
-            {
-                throw new Exception("Sayfa sayısı sıfırdan büyük olmalıdır.");
-            }
-            else
-            {
-                _pageCount = value;
-            }
-        }
-    }
-
-    public string GetDetails()
+    public override string GetDetails()
     { 
-        return $"{this._title} isimli kitabın\n Yazarı: {this._author}\n ISBN: {this._isbn}\n Sayfa sayısı: {this._pageCount}";
+        return $"{Title} isimli kitabın\n Yazarı: {Author}\n ISBN: {ISBN}\n Sayfa sayısı: {PageCount}\n Türü: {Genre}";
     }
 
+    public void Borrow()
+    {
+        Console.WriteLine($"{Title} isimli kitap ödünç alınmıştır.");
+    }
+
+    public void Return()
+    {
+        Console.WriteLine($"{Title} isimli kitap iade edilmiştir.");
+    }
 }
