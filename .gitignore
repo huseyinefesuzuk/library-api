@@ -1,0 +1,7 @@
+# Derleme çıktıları (Bunlar her derlemede baştan oluşur, depoda yer kaplamamalıdır)
+bin/
+obj/
+
+# Visual Studio'nun kendi oluşturduğu kişisel kullanıcı ayarları ve geçici dosyalar
+.vs/
+*.user
