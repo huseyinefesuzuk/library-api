@@ -1,6 +1,8 @@
 ﻿using Library_App;
 using System.Collections.Generic;
 
+var service = new LibraryService();
+
 Book book1984 = new Book("1984", "George Orwell", "9780451524935", 328, "Distopya");   // Değişken isimleri — C#'ta değişkenler camelCase olur, Türkçe karakter kullanılmaz:
 Book sucVeCeza = new Book("Suç ve Ceza", "Fyodor Dostoyevski", "9789750719387", 687, "Psikolojik Kurgu / Klasik");
 Book dune = new Book("Dune", "Frank Herbert", "9780441172719", 412, "Bilimkurgu");
@@ -13,25 +15,66 @@ Magazine forbes = new Magazine("Forbes", "9770015691004", 104, 1025, "Forbes Med
 Magazine theNewYorker = new Magazine("The New Yorker", "9770028792003", 84, 5214, "Condé Nast");
 Magazine scientificAmerican = new Magazine("Scientific American", "9770036873007", 112, 712, "Springer Nature");
 
+service.AddItem(book1984);
+service.AddItem(sucVeCeza);
+service.AddItem(dune);
+service.AddItem(simyaci);
+service.AddItem(korluk);
+service.AddItem(wired);
+service.AddItem(nationalGeographic);
+service.AddItem(forbes);
+service.AddItem(theNewYorker);
+service.AddItem(scientificAmerican);
 
-List<LibraryItem> libraryItems  = new List<LibraryItem>();
-
-libraryItems.Add(book1984);
-libraryItems.Add(sucVeCeza);
-libraryItems.Add(dune);
-libraryItems.Add(simyaci);
-libraryItems.Add(korluk);
-libraryItems.Add(wired);
-libraryItems.Add(nationalGeographic);
-libraryItems.Add(forbes);
-libraryItems.Add(theNewYorker);
-libraryItems.Add(scientificAmerican);
-
-foreach (var i in libraryItems)
+foreach (var i in service.GetAllItems())
 {
     Console.WriteLine(i.GetDetails());
-    Console.WriteLine(new string('-', Console.WindowWidth));    // Konsol penceresinin genişliği ne kadarsa tam o en genişliğinde dinamik bir çizgi çekmesini sağlayan kod satırı.
+    Console.WriteLine(new string('-', Console.WindowWidth));
 }
 
-book1984.Borrow();
-book1984.Return();
+foreach (var i in service.GetItemSortedByTitle())
+{
+    Console.WriteLine(i.GetDetails());
+    Console.WriteLine(new string('-', Console.WindowWidth));
+}
+
+foreach (var i in service.GetItemsOver300Pages())
+{
+    Console.WriteLine(i.GetDetails());
+    Console.WriteLine(new string('-', Console.WindowWidth));
+}
+
+var found = service.FindByISBN("9771059102001");
+
+if (found != null)
+{
+    Console.WriteLine(found.GetDetails());
+}
+else
+{
+    Console.WriteLine("Bu ISBN kodunda bir ürün bulunamamıştır.");
+}
+
+
+
+Console.WriteLine(new string('-', Console.WindowWidth));
+
+foreach (var i in service.GetTitles())
+{
+    Console.WriteLine(i);
+
+}
+
+Console.WriteLine(new string('-', Console.WindowWidth));
+
+
+var group = service.GetItemsGroupedByType();
+
+foreach (var i in group)
+{
+    foreach (var item in i.Value)
+    {
+        Console.WriteLine($"{i.Key} : {item.Title}");
+    }
+
+}
